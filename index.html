@@ -398,7 +398,7 @@ footer a:hover{color:#fff}
    links:[['Instagram','https://www.instagram.com/akaman_works/'],['TikTok','https://www.tiktok.com/@akaman_works'],['Website case study','#projects']]},
   {co:'Cretech Systems',role:'Web Developer',cat:'engineering',type:'Engineering',dates:'Westlands, Nairobi',logo:'',
    about:'An electronics company. I designed and developed its website to showcase its products and services.',
-   duties:['Designed and developed the company website','Built a user-friendly platform to showcase electronic products and services','Applied UI/UX principles for a clear, engaging experience','Defined site structure, visual presentation and content organisation'],links:[]},
+   duties:['Designed and developed the company website','Built a user-friendly platform to showcase electronic products and services','Applied UI/UX principles for a clear, engaging experience','Defined site structure, visual presentation and content organisation'],links:[['Website case study','#projects']]},
   {co:'K-Unity Sacco',role:'Intern',cat:'internship',type:'Internship',dates:'',logo:'',
    about:'An internship that gave me practical workplace experience and professional development.',duties:[],links:[]},
   {co:'Placo Builders Ltd',role:'Intern',cat:'internship',type:'Internship',dates:'',logo:'',
@@ -429,7 +429,11 @@ footer a:hover{color:#fff}
   {n:'Akaman Works website',k:'Client website · Website Developer',img:'akaman.jpg',alt:'Akaman Works website home page over the studio\'s branded villa render',cap:'Website and brand artwork',
    f:[['What it is','The company website of an architectural visualisation and 3D rendering studio.'],['My role','Designed and built the site as Website Developer, while also managing the studio\'s social media.'],['Pages','Home, About, Services, Work and Contact.']],
    b:['Presents exterior, interior and animation services','Portfolio of the studio\'s work','Contact form that emails enquiries through a Node.js and Express backend','Backend hardened with Helmet security headers and rate limiting'],
-   t:['HTML','CSS','JavaScript','Node.js','Express','Nodemailer'],l:[['Source on GitHub','https://github.com/Muthoney/akaman-works'],['Akaman role','#experience']]}
+   t:['HTML','CSS','JavaScript','Node.js','Express','Nodemailer'],l:[['Source on GitHub','https://github.com/Muthoney/akaman-works'],['Akaman role','#experience']]},
+  {n:'Cretech Systems website',k:'Company website · Web Developer',img:'cretech.jpg',alt:'Cretech Systems website home page: Technology built for the future',cap:'Live site · real screenshot',
+   f:[['What it is','The official website of Cretech Systems Limited, a security and technology solutions company in Westlands, Nairobi.'],['My role','Designed and developed the site as Web Developer, together with Hurley Jules.'],['Sections','Home, About, Services, Products, Industries, Portfolio and Contact.']],
+   b:['Showcases security, automation, ICT and solar services, from road bollards and CCTV to smart locks','Industries served, client testimonials and newsletter signup','Contact form with email delivery through Formspree, plus a Google Maps location','Floating WhatsApp and call buttons for quick enquiries','Fully responsive, with hash routing, SEO meta tags and animations'],
+   t:['HTML5','CSS3','JavaScript','Formspree','GitHub Pages'],l:[['Visit live site','https://hurleyjules66.github.io/cretech-website/'],['Source on GitHub','https://github.com/hurleyjules66/cretech-website'],['Cretech role','#experience']]}
  ];
  document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="cs">${shot(c.img,c.alt,c.cap)}<div class="body"><span class="kind">${c.k}</span><h3>${c.n}</h3><dl class="facts">${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h4 style="font-size:15px;margin:0 0 10px">Key features</h4>${pts(c.b)}<div style="margin-top:16px">${tags(c.t)}</div>${lk(c.l)}</div></article>`).join('');
 
