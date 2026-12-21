@@ -149,8 +149,12 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height
 /* projects (case studies) */
 .cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);margin-bottom:22px}
 @media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}}
-.cs .shot{background:var(--black);padding:clamp(22px,3vw,36px) clamp(22px,3vw,36px) 0;display:flex;align-items:flex-end;min-height:300px;position:relative;overflow:hidden}
-.cs:nth-of-type(2) .shot{background:var(--v)}
+.shot{position:relative;overflow:hidden;background:var(--black)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cs:hover .shot img,.pc:hover .shot img{transform:scale(1.04)}
+.cs .shot{display:flex;align-items:center}
+.cs .shot img{height:auto}
+.shot .cap{position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:4px;background:rgba(11,11,12,.82);color:#fff}
 .cs .body{padding:clamp(24px,3vw,40px)}
 .cs .kind{font-size:14px;font-weight:600;color:var(--acc)}
 .cs h3{font-size:clamp(28px,3vw,36px);margin:6px 0 18px}
@@ -159,15 +163,10 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height
 @media(max-width:480px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .facts dt{font-weight:600}
 .facts dd{margin:0;color:var(--soft)}
-.win{width:100%;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;box-shadow:0 -10px 50px -10px rgba(0,0,0,.5)}
-.win .tb{display:flex;gap:5px;align-items:center;padding:8px 10px;background:#ececea}
-.win .tb i{width:8px;height:8px;border-radius:50%;background:#cfcfcc}
-.win .tb span{margin-left:8px;height:8px;width:40%;border-radius:4px;background:#dcdcd9}
-.win svg{display:block;width:100%;height:auto}
-.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px}
 .pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);transition:transform .25s,border-color .25s}
 .pc:hover{transform:translateY(-4px);border-color:var(--ink)}
-.pc .shot{background:var(--black);padding:18px 18px 0}
+.pc .shot{aspect-ratio:16/10}
 .pc .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pc .kind{font-size:13.5px;font-weight:600;color:var(--acc)}
 .pc h3{font-size:22px}
@@ -290,7 +289,7 @@ footer a:hover{color:#fff}
    <p class="big">I'm a Computer Science student at Mount Kenya University in Thika, and I work where engineering, product and communication meet.</p>
    <p class="soft">As an intern at LookMedia I helped build an HR system, the Rider Requests delivery platform and internal sites. As a product manager at Pluggins and Africall Solutions Limited I planned and coordinated product development with teams, starting from what users and the business need. At Akaman Works I ran the company's social media and built its website, and at Cretech Systems I designed and developed the company website.</p>
    <p class="soft">I trained practically with the Power Learn Project, and I'm drawn to artificial intelligence and how technology can serve agriculture and the built environment.</p>
-   <p class="motto">Motto: <b>“Small girl, big God.”</b></p>
+   <p class="motto">Motto: <b>Code. Create. Elevate.</b></p>
   </div>
   <ol class="steps">
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><div><h3>Understand</h3><p>Start from user and business needs, then plan and prioritise with the team.</p></div></li>
@@ -312,7 +311,7 @@ footer a:hover{color:#fff}
  <div class="sh"><div><p class="lbl">Projects</p><h2>Case studies</h2></div><p>What each project is, my role, what was built and the technology behind it. Source code is on GitHub.</p></div>
  <div id="cases"></div>
  <div class="p-grid" id="pgrid"></div>
- <p class="note" style="margin-top:18px">Project images are illustrated previews.</p>
+ <p class="note" style="margin-top:18px">Images are screenshots of each project or artwork made from it.</p>
 </div></section>
 
 <!-- SKILLS -->
@@ -415,42 +414,32 @@ footer a:hover{color:#fff}
   ['Graphic Design','Visual design with the Adobe suite']
  ];
 
- /* ---------- previews ---------- */
- const PV={
-  rider:`<svg viewBox="0 0 400 230"><rect width="400" height="230" fill="#f7f7f5"/><rect width="400" height="28" fill="#0b0b0c"/><text x="14" y="18" font-family="Inter" font-size="10" font-weight="700" fill="#fff">Rider Requests</text><text x="110" y="18" font-family="Inter" font-size="10" fill="#a3a4aa">Dispatch board</text>${[0,1,2].map(c=>`<rect x="${12+c*128}" y="38" width="120" height="184" rx="5" fill="#ececea"/><text x="${22+c*128}" y="56" font-family="Inter" font-size="9" font-weight="700" fill="#0b0b0c">${['Waiting','On shift','Off shift'][c]}</text>`+[0,1,2,3].slice(0,4-c).map(r=>`<rect x="${20+c*128}" y="${64+r*36}" width="104" height="30" rx="4" fill="#fff"/><rect x="${20+c*128}" y="${64+r*36}" width="3" height="30" fill="${c==0&&r==0?'#ff4a1c':'#cfcfcc'}"/>${c?`<circle cx="${34+c*128}" cy="${79+r*36}" r="7" fill="${c==1?'#0b0b0c':'#cfcfcc'}"/>`:''}<rect x="${(c?46:30)+c*128}" y="${76+r*36}" width="${c?50:70}" height="6" rx="3" fill="#dcdcd9"/>`).join('')).join('')}</svg>`,
-  akaman:`<svg viewBox="0 0 400 230"><rect width="400" height="230" fill="#f4efe9"/><text x="22" y="30" font-family="Inter" font-size="11" font-weight="700" fill="#1b1a18">Akaman Works</text><text x="22" y="78" font-family="Inter Tight,sans-serif" font-size="22" font-weight="600" fill="#1b1a18">Great spaces</text><text x="22" y="104" font-family="Inter Tight,sans-serif" font-size="22" font-weight="600" fill="#1b1a18">deserve to be seen.</text><rect x="22" y="122" width="84" height="22" rx="3" fill="#1b1a18"/><rect x="220" width="180" height="230" fill="#e4dcd2"/><path d="M236 198V134l58-36 58 36v64z" fill="#fbf8f4"/><path d="M352 198v-56h40v56z" fill="#cfc4b8"/><rect x="256" y="146" width="22" height="22" fill="#2b2a28"/><rect x="302" y="146" width="22" height="52" fill="#3a3835"/><path d="M229 137l65-42 65 42" fill="none" stroke="#1b1a18" stroke-width="4"/><rect x="220" y="198" width="180" height="32" fill="#9fae8e"/></svg>`,
-  maquzy:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><rect width="400" height="84" fill="#141417"/><text x="22" y="40" font-family="Inter Tight,sans-serif" font-size="20" font-weight="600" fill="#fff">Student living, made easy</text><rect x="22" y="52" width="76" height="16" rx="3" fill="#ff4a1c"/>${[0,1,2].map(i=>`<rect x="${20+i*124}" y="98" width="112" height="90" rx="5" fill="#f1f1ef"/><rect x="${20+i*124}" y="98" width="112" height="50" rx="5" fill="${['#d6d6d3','#bdbdb9','#e6e6e3'][i]}"/><rect x="${28+i*124}" y="158" width="60" height="7" rx="3.5" fill="#cfcfcc"/><rect x="${28+i*124}" y="171" width="40" height="6" rx="3" fill="#e2e2df"/>`).join('')}</svg>`,
-  game:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#141417"/><rect y="148" width="400" height="52" fill="#1f1f24"/><rect x="60" y="112" width="22" height="36" rx="4" fill="#ff4a1c"/><circle cx="71" cy="102" r="10" fill="#e2e2e0"/>${[0,1,2,3,4].map(i=>`<rect x="240" y="${22+i*20}" width="140" height="9" rx="4.5" fill="#26262b"/><rect x="240" y="${22+i*20}" width="${[96,72,60,120,104][i]}" height="9" rx="4.5" fill="${i==0?'#ff4a1c':'#e2e2e0'}" opacity="${1-i*.12}"/>`).join('')}<circle cx="170" cy="124" r="7" fill="#fff"/><circle cx="206" cy="92" r="5" fill="#fff"/></svg>`,
-  sci:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><path d="M40 20v156h330" fill="none" stroke="#0b0b0c" stroke-width="1.5"/><path d="M40 164C90 160 110 72 170 84S250 156 300 72 350 48 370 42" fill="none" stroke="#0b0b0c" stroke-width="2.5"/><path d="M40 142C100 136 140 120 200 114S320 94 370 84" fill="none" stroke="#ff4a1c" stroke-width="2.5" stroke-dasharray="6 5"/>${[60,90,130,170,210,250,290,330].map((x,i)=>`<circle cx="${x}" cy="${[156,132,94,86,116,132,86,58][i]}" r="4" fill="#ff4a1c"/>`).join('')}</svg>`,
-  web:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><text x="22" y="40" font-family="Inter Tight,sans-serif" font-size="19" font-weight="600" fill="#0b0b0c">Enhanced HTML5 form</text>${[0,1,2,3].map(i=>`<rect x="22" y="${56+i*30}" width="356" height="22" rx="4" fill="none" stroke="#cfcfcc"/>`).join('')}<rect x="22" y="176" width="100" height="18" rx="3" fill="#ff4a1c"/></svg>`,
-  py:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#0b0b0c"/><text font-family="JetBrains Mono,monospace" font-size="13" fill="#e2e2e0"><tspan x="22" y="38" fill="#ff7a57">class</tspan><tspan> Student:</tspan><tspan x="42" y="62" fill="#ff7a57">def</tspan><tspan> __init__(self, name):</tspan><tspan x="62" y="86" fill="#a3a4aa">self.name = name</tspan><tspan x="22" y="126" fill="#ff7a57">SELECT</tspan><tspan> name </tspan><tspan fill="#ff7a57">FROM</tspan><tspan> students</tspan><tspan x="22" y="150" fill="#ff7a57">WHERE</tspan><tspan> year = 2025;</tspan></text></svg>`
- };
- const win=k=>`<div class="win" role="img" aria-label="Illustrated preview"><div class="tb"><i></i><i></i><i></i><span></span></div>${PV[k]}</div>`;
+ /* ---------- project images (images/projects) ---------- */
+ const shot=(img,alt,cap)=>`<div class="shot"><img src="images/projects/${img}" alt="${alt}" loading="lazy" width="1440" height="900">${cap?`<span class="cap">${cap}</span>`:''}</div>`;
  const lk=a=>a.length?`<div class="lk">${a.map(([t,u])=>`<a class="more" href="${u}">${t} →</a>`).join('')}</div>`:'';
  const pts=a=>a.length?`<ul class="pts">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
  const tags=a=>`<div class="tags">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
 
  /* ---------- case studies ---------- */
  const CASES=[
-  {n:'Rider Requests',k:'Full-stack platform · LookMedia internship',pv:'rider',
+  {n:'Rider Requests',k:'Full-stack platform · LookMedia internship',img:'rider.jpg',alt:'Rider Requests mobile app showing a rider\'s active delivery jobs',cap:'Rider app · real screenshot',
    f:[['What it is','An internal delivery coordination platform for requesters, dispatchers, managers and motorcycle riders, with an Android app.'],['My role','Helped build the platform during my internship at LookMedia.'],['Users','Five roles: requester, rider, dispatcher, manager and administrator, each with its own permissions.']],
    b:['Scheduled pickups up to 180 days ahead, up to 5 pickups and 12 drop-offs per request','Dispatch board with drag-and-drop assignment and priority ordering','Offline-first rider tools: proof of delivery and duplicate-safe syncing','In-app and push notifications with SMS fallback','CSRF protection, secure sessions and login rate limiting'],
    t:['JavaScript','Node.js','SQLite','Capacitor','Android','Docker'],l:[['Source on GitHub','https://github.com/Muthoney/Rider-Request-App'],['LookMedia role','#experience']]},
-  {n:'Akaman Works website',k:'Client website · Website Developer',pv:'akaman',
+  {n:'Akaman Works website',k:'Client website · Website Developer',img:'akaman.jpg',alt:'Akaman Works website home page over the studio\'s branded villa render',cap:'Website and brand artwork',
    f:[['What it is','The company website of an architectural visualisation and 3D rendering studio.'],['My role','Designed and built the site as Website Developer, while also managing the studio\'s social media.'],['Pages','Home, About, Services, Work and Contact.']],
    b:['Presents exterior, interior and animation services','Portfolio of the studio\'s work','Contact form that emails enquiries through a Node.js and Express backend','Backend hardened with Helmet security headers and rate limiting'],
    t:['HTML','CSS','JavaScript','Node.js','Express','Nodemailer'],l:[['Source on GitHub','https://github.com/Muthoney/akaman-works'],['Akaman role','#experience']]}
  ];
- document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="cs"><div class="shot">${win(c.pv)}</div><div class="body"><span class="kind">${c.k}</span><h3>${c.n}</h3><dl class="facts">${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h4 style="font-size:15px;margin:0 0 10px">Key features</h4>${pts(c.b)}<div style="margin-top:16px">${tags(c.t)}</div>${lk(c.l)}</div></article>`).join('');
+ document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="cs">${shot(c.img,c.alt,c.cap)}<div class="body"><span class="kind">${c.k}</span><h3>${c.n}</h3><dl class="facts">${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h4 style="font-size:15px;margin:0 0 10px">Key features</h4>${pts(c.b)}<div style="margin-top:16px">${tags(c.t)}</div>${lk(c.l)}</div></article>`).join('');
 
  const PROJECTS=[
-  {n:'Maquzy Student Living',k:'Website',pv:'maquzy',d:'A student accommodation website: residence listings, detail pages, the surrounding area and a booking page.',t:['HTML','CSS','JavaScript'],r:'maquzy-student-living'},
-  {n:'Youth Hustle',k:'Browser game',pv:'game',d:'A canvas game where players balance skills, network, money, energy and motivation to level up. High scores are saved in the browser.',t:['TypeScript','Next.js','Canvas'],r:'youth-hustle-game-v2'},
-  {n:'Scientific Computing',k:'Python · Group work',pv:'sci',d:'Twenty tasks applying numerical methods to real problems: linear systems, root finding, interpolation, curve fitting, ODEs, optimisation and Monte Carlo risk analysis.',t:['Python','NumPy','SciPy','Matplotlib'],r:'Scientific-for-computing-group-work-'},
-  {n:'PLP Web Technologies',k:'Coursework',pv:'web',d:'Semantic HTML5 forms with validation, CSS3 transitions and animations, and JavaScript events and DOM manipulation.',t:['HTML5','CSS3','JavaScript'],r:'week-2-web'},
-  {n:'Python & databases',k:'Coursework',pv:'py',d:'Weekly Python and SQL exercises: control flow, functions, file handling, object-oriented programming and database design.',t:['Python','OOP','SQL'],r:'week-5-python'}
+  {n:'Maquzy Student Living',k:'Website',img:'maquzy.jpg',cap:'Real screenshot',d:'A student accommodation website: residence listings, detail pages, the surrounding area and a booking page, with a light and dark theme.',t:['HTML','CSS','JavaScript'],r:'maquzy-student-living'},
+  {n:'Youth Hustle',k:'Browser game',img:'hustle.jpg',cap:'Game artwork',d:'A canvas game where players balance skills, network, money, energy and motivation to level up. High scores are saved in the browser.',t:['TypeScript','Next.js','Canvas'],r:'youth-hustle-game-v2'},
+  {n:'Student Records Database',k:'Databases · PLP',img:'sql.jpg',cap:'Schema from the project',d:'A MySQL database for student records: Students, Courses and an Enrollments table that links them in a many-to-many relationship with foreign keys.',t:['SQL','MySQL'],r:'database-wk-8'},
+  {n:'PLP Web Technologies',k:'Coursework',img:'plp.jpg',cap:'Real screenshot',d:'Semantic HTML5 forms with validation, CSS3 transitions and animations, and JavaScript events and DOM manipulation.',t:['HTML5','CSS3','JavaScript'],r:'week-2-web'}
  ];
- document.getElementById('pgrid').innerHTML=PROJECTS.map(p=>`<article class="pc"><div class="shot">${win(p.pv)}</div><div class="body"><span class="kind">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p>${tags(p.t)}${lk([['Source on GitHub','https://github.com/Muthoney/'+p.r]])}</div></article>`).join('');
+ document.getElementById('pgrid').innerHTML=PROJECTS.map(p=>`<article class="pc">${shot(p.img,p.n,p.cap)}<div class="body"><span class="kind">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p>${tags(p.t)}${lk([['Source on GitHub','https://github.com/Muthoney/'+p.r]])}</div></article>`).join('');
 
  /* ---------- experience ---------- */
  const ini=s=>s.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
@@ -472,7 +461,7 @@ footer a:hover{color:#fff}
    ['Node.js','devicon-nodejs-plain','Back end',['Rider Requests','Akaman Works']],
    ['Express','devicon-express-original','Back end',['Akaman Works']],
    ['SQLite','devicon-sqlite-plain','Database',['Rider Requests']],
-   ['SQL databases','db','Database',['PLP databases']],
+   ['SQL & MySQL','db','Database',['Student Records Database']],
    ['Android','devicon-android-plain','Mobile',['Rider Requests','Android app (studies)']],
    ['NumPy, SciPy, Matplotlib','devicon-numpy-plain','Scientific',['Scientific Computing']],
    ['Git & GitHub','devicon-github-original','Tooling',['28 public repositories']]]],
