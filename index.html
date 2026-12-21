@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muthoni Muriithi portfolio</title>
+<meta name="description" content="Muthoni Muriithi: software developer and product manager in Kenya. Experience with LookMedia, Pluggins, Africall Solutions Limited, Akaman Works and Cretech Systems. Power Learn Project alumna, Computer Science at Mount Kenya University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c0c0e);
+ --alt:light-dark(#f4f4f2,#131316);
+ --ink:light-dark(#0b0b0c,#f2f2f0);
+ --soft:light-dark(#55565c,#a3a4aa);
+ --line:light-dark(#e2e2df,#26262b);
+ --acc:light-dark(#e8401a,#ff5a33);
+ --v:#ff4a1c;
+ --black:#0b0b0c;--black2:#141417;--bl:#26262b;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--v);outline-offset:3px;border-radius:3px}
+.band{padding-block:clamp(64px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--alt)}
+.soft{color:var(--soft)}
+
+/* section header: same pattern everywhere */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;padding-bottom:28px;margin-bottom:clamp(32px,4vw,48px);border-bottom:1px solid var(--line)}
+@media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}}
+.lbl{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.lbl::before{content:"";width:22px;height:2px;background:var(--v)}
+.sh p{margin:0;font-size:17px;color:var(--soft)}
+
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bl);color:#f2f2f0}
+.top .in{display:flex;align-items:center;gap:12px;max-width:1200px;margin:0 auto;padding:6px max(5vw,16px)}
+@media(min-width:1330px){.top .in{padding-inline:0}}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:16px;padding:8px 0;flex:none}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#fff;color:var(--black);font-size:13px;font-weight:700}
+.links{display:flex;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:14.5px;color:#a3a4aa;padding:12px 11px;position:relative;transition:color .2s}
+.links a:hover,.links a[aria-current=true]{color:#fff}
+.links a[aria-current=true]::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;background:var(--v)}
+@media(max-width:860px){.top .in{flex-wrap:wrap;gap:0 12px}.links{order:3;width:100%;margin-inline:-11px}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid currentColor;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--v);border-color:var(--v);color:#fff}
+.btn.ghost{color:#f2f2f0;border-color:#4a4a52}
+.btn.ghost:hover{background:#fff;color:var(--black)}
+a.more{display:inline-flex;gap:6px;font-size:14.5px;font-weight:600;color:var(--acc);text-decoration:none;padding-block:6px}
+a.more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{position:relative;background:var(--black);color:#f2f2f0;overflow:hidden;padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(56px,7vw,100px)}
+.hero canvas,.contact canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb{position:absolute;width:60vw;max-width:760px;aspect-ratio:1;border-radius:50%;right:-12vw;top:-20%;background:radial-gradient(circle,rgba(255,74,28,.22) 0%,rgba(255,74,28,.06) 40%,transparent 68%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-8vw,12%) scale(1.15)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(36px,6vw,88px);align-items:center;pointer-events:none}
+.hero .wrap a,.hero .wrap figure{pointer-events:auto}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#c9c9ce;padding:7px 14px;border-radius:999px;border:1px solid var(--bl);background:rgba(20,20,23,.7);margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:#2fd47a;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,212,122,.5)}100%{box-shadow:0 0 0 10px rgba(47,212,122,0)}}
+.hero h1{font-size:clamp(52px,8vw,108px);line-height:.92;letter-spacing:-.045em;font-weight:700}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f2f2f0}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px;padding:0;list-style:none}
+.roles li{font-size:14px;font-weight:500;padding:6px 12px;border:1px solid var(--bl);border-radius:6px;background:rgba(20,20,23,.7);color:#e2e2e0}
+.roles li:first-child{border-color:var(--v);color:#fff}
+.hero .intro{font-size:18px;color:#b9b9be;max-width:54ch;margin-bottom:30px}
+.photo{position:relative;margin:0;width:min(100%,400px);justify-self:end}
+@media(max-width:900px){.photo{justify-self:start}}
+.photo .pic{position:relative;aspect-ratio:4/5;background:#fff;border-radius:4px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);filter:grayscale(1) contrast(1.15)}
+.photo::before,.photo::after{content:"";position:absolute;width:34px;height:34px;border:2px solid var(--v);z-index:2}
+.photo::before{top:-10px;left:-10px;border-right:0;border-bottom:0}
+.photo::after{right:-10px;bottom:62px;border-left:0;border-top:0}
+.photo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 0;font-size:14px;color:#a3a4aa}
+.photo figcaption b{color:#fff;font-weight:600}
+.scan{position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(255,74,28,.12),transparent);animation:scan 5s linear infinite;pointer-events:none}
+@keyframes scan{from{top:-30%}to{top:100%}}
+
+/* at a glance */
+.glance{background:var(--black2);color:#f2f2f0;border-top:1px solid var(--bl);border-bottom:1px solid var(--bl)}
+.glance .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.glance .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.glance .wrap{grid-template-columns:minmax(0,1fr)}}
+.gl{padding:28px 24px 28px 0;border-right:1px solid var(--bl)}
+.gl:last-child{border-right:0}
+@media(max-width:900px){.gl{border-right:0;border-bottom:1px solid var(--bl)}}
+.gl h4{font-size:14px;font-weight:600;color:var(--v);margin-bottom:10px;letter-spacing:0}
+.gl b{display:block;font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.gl ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px;font-size:14.5px;color:#b9b9be}
+
+/* about */
+.about-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+@media(max-width:860px){.about-g{grid-template-columns:minmax(0,1fr)}}
+.about-g .big{font-size:21px;line-height:1.5;color:var(--ink);font-weight:500}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.steps svg{width:44px;height:44px;padding:10px;border-radius:8px;background:var(--black);color:#fff}
+.steps li:nth-child(2) svg{background:var(--v)}
+.steps p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.motto{margin-top:22px;font-size:15px;color:var(--soft)}
+.motto b{color:var(--ink);font-weight:600}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip em{font-style:normal;font-size:13px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] em{color:inherit;opacity:.7}
+
+/* experience */
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.xp>li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:14px clamp(24px,5vw,64px);padding:28px 0;border-bottom:1px solid var(--line)}
+@media(max-width:820px){.xp>li{grid-template-columns:minmax(0,1fr)}}
+.xp>li[hidden]{display:none}
+.who{display:flex;gap:16px;align-items:flex-start}
+.lg{width:50px;height:50px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--black);color:#fff;font-family:"Inter Tight",sans-serif;font-weight:700;font-size:17px;overflow:hidden;border:1px solid var(--bl)}
+.f .lg{background:var(--v);border-color:var(--v)}
+.lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.xp h3{font-size:21px}
+.pos{color:var(--acc);font-weight:600;font-size:15px;margin-top:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-size:13px;padding:3px 9px;border-radius:4px;border:1px solid var(--line);color:var(--soft)}
+.f .meta span:first-child{background:var(--v);border-color:var(--v);color:#fff}
+.xp p{color:var(--soft);font-size:15.5px;margin:0 0 10px}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px}
+ul.pts li{padding-left:20px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--v)}
+.lk{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}
+
+/* projects (case studies) */
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);margin-bottom:22px}
+@media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}}
+.cs .shot{background:var(--black);padding:clamp(22px,3vw,36px) clamp(22px,3vw,36px) 0;display:flex;align-items:flex-end;min-height:300px;position:relative;overflow:hidden}
+.cs:nth-of-type(2) .shot{background:var(--v)}
+.cs .body{padding:clamp(24px,3vw,40px)}
+.cs .kind{font-size:14px;font-weight:600;color:var(--acc)}
+.cs h3{font-size:clamp(28px,3vw,36px);margin:6px 0 18px}
+.facts{display:grid;gap:0;margin:0 0 16px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:480px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:var(--soft)}
+.win{width:100%;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;box-shadow:0 -10px 50px -10px rgba(0,0,0,.5)}
+.win .tb{display:flex;gap:5px;align-items:center;padding:8px 10px;background:#ececea}
+.win .tb i{width:8px;height:8px;border-radius:50%;background:#cfcfcc}
+.win .tb span{margin-left:8px;height:8px;width:40%;border-radius:4px;background:#dcdcd9}
+.win svg{display:block;width:100%;height:auto}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.pc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);transition:transform .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--ink)}
+.pc .shot{background:var(--black);padding:18px 18px 0}
+.pc .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc .kind{font-size:13.5px;font-weight:600;color:var(--acc)}
+.pc h3{font-size:22px}
+.pc p{font-size:15px;color:var(--soft);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.tags span{font-size:12.5px;font-family:"JetBrains Mono",monospace;padding:4px 9px;border-radius:4px;background:var(--alt);border:1px solid var(--line)}
+.pc .lk{margin-top:auto}
+.note{font-size:13px;color:var(--soft);margin-top:4px}
+
+/* skills matrix */
+.mx{border-top:2px solid var(--ink)}
+.mx-h,.mx-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,2fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mx-h{font-size:13.5px;font-weight:600;color:var(--soft);padding:10px 0}
+.mx-g{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;padding:26px 0 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.mx-g small{font-family:Inter,sans-serif;font-size:13.5px;font-weight:400;color:var(--soft)}
+.sk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.sk i{font-size:22px;line-height:1;color:var(--ink);transition:color .2s}
+.sk svg{width:22px;height:22px;color:var(--ink);flex:none}
+.mx-r:hover .sk i,.mx-r:hover .sk svg{color:var(--v)}
+.mx-r .area{font-size:14px;color:var(--soft)}
+.used{display:flex;flex-wrap:wrap;gap:6px}
+.used span{font-size:13px;padding:3px 9px;border-radius:4px;background:var(--alt);border:1px solid var(--line)}
+@media(max-width:700px){.mx-h{display:none}.mx-r{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* education */
+.ed-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:860px){.ed-g{grid-template-columns:minmax(0,1fr)}}
+.plp{padding:clamp(26px,4vw,40px);border-radius:10px;background:var(--black);color:#f2f2f0;position:relative;overflow:hidden}
+.plp::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:40px solid var(--v);opacity:.9}
+.plp>*{position:relative;z-index:1}
+.plp .kind{font-size:14px;font-weight:600;color:#ff7a57}
+.plp h3{font-size:clamp(28px,3vw,36px);margin:8px 0 14px}
+.plp p{color:#b9b9be}
+.plp ul.pts{color:#e2e2e0;margin-bottom:18px;max-width:46ch}
+.plp .tags span{background:#1c1c20;border-color:var(--bl);color:#e2e2e0}
+.plp a.more{color:#ff7a57}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 26px 32px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--v)}
+.tl li:first-child::before{background:var(--v)}
+.tl .yr{font-size:13px;font-family:"JetBrains Mono",monospace;color:var(--acc)}
+.tl h3{font-size:19px;margin:3px 0 4px}
+.tl p{font-size:15px;color:var(--soft);margin:0}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:28px}
+.courses div{padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.courses b{display:block;font-weight:600;font-size:15.5px}
+.courses span{font-size:14px;color:var(--soft)}
+
+/* contact */
+.contact{position:relative;background:var(--black);color:#f2f2f0;overflow:hidden}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);pointer-events:none}
+.contact .wrap a{pointer-events:auto}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.04em}
+.contact h2 span{color:var(--v)}
+.contact .intro{font-size:18px;color:#b9b9be;margin:20px 0 28px}
+.panel{padding:26px;border-radius:10px;background:rgba(20,20,23,.88);border:1px solid var(--bl);pointer-events:auto}
+.panel h3{margin-bottom:4px}
+.panel ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:15px;color:#c9c9ce}
+.panel li{display:flex;gap:10px;align-items:center}
+.panel li::before{content:"";width:8px;height:2px;background:var(--v);flex:none}
+.ways{display:grid;gap:10px;margin-top:4px;max-width:520px;pointer-events:auto}
+.way{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:10px;background:rgba(20,20,23,.88);border:1px solid var(--bl);text-decoration:none;transition:border-color .2s,transform .2s}
+.way:hover{border-color:var(--v);transform:translateX(4px)}
+.way svg{width:46px;height:46px;padding:12px;border-radius:8px;background:#1f1f24;color:#fff}
+.way:hover svg{background:var(--v)}
+.way small{display:block;font-size:13px;color:#a3a4aa}
+.way b{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.way span.go{color:#a3a4aa;font-size:18px}
+footer{background:var(--black);color:#a3a4aa;font-size:14px;padding:24px max(5vw,16px);border-top:1px solid var(--bl)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+footer a{text-decoration:none;padding:6px 0}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+ <a class="logo" href="#home"><b>MM</b>Muthoni Muriithi</a>
+ <nav class="links" id="links" aria-label="Main">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- HERO -->
+<section class="hero band" id="home">
+ <canvas id="net1" aria-hidden="true"></canvas>
+ <div class="orb" aria-hidden="true"></div>
+ <div class="wrap">
+  <div>
+   <span class="status"><i></i>Available for roles, attachments and freelance work</span>
+   <h1>Muthoni<span>Muriithi</span></h1>
+   <ul class="roles"><li>Software developer</li><li>Product manager</li><li>Digital marketing</li><li>Kenya</li></ul>
+   <p class="intro">I build web and mobile products, manage them from idea to launch, and grow them online. Computer Science student, Power Learn Project alumna, and builder of real systems used by real teams.</p>
+   <div class="btns"><a class="btn main" href="#projects">View case studies →</a><a class="btn ghost" href="#experience">See experience</a></div>
+  </div>
+  <figure class="photo">
+   <div class="pic"><img src="images/profile.jpg" alt="Black and white portrait of Muthoni Muriithi"><span class="scan" aria-hidden="true"></span></div>
+   <figcaption><b>Muthoni Muriithi</b><span>Developer · PM</span></figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="glance" aria-label="At a glance"><div class="band" style="padding-block:0"><div class="wrap">
+ <div class="gl"><h4>Experience</h4><b>7</b><ul><li>Organisations worked with</li><li>2 product manager roles</li><li>3 internships</li></ul></div>
+ <div class="gl"><h4>Focus areas</h4><b>3</b><ul><li>Software development</li><li>Product management</li><li>Digital marketing</li></ul></div>
+ <div class="gl"><h4>Open source</h4><b>28</b><ul><li>Public GitHub repositories</li><li>JavaScript, TypeScript, Python</li></ul></div>
+ <div class="gl"><h4>Education</h4><b>CS</b><ul><li>Mount Kenya University</li><li>Power Learn Project alumna</li></ul></div>
+</div></div></section>
+
+<!-- ABOUT -->
+<section class="band" id="about"><div class="wrap">
+ <div class="sh"><div><p class="lbl">About</p><h2>Engineer's mind, product instinct, creative eye</h2></div><p>Who I am, and how I approach my work.</p></div>
+ <div class="about-g">
+  <div>
+   <p class="big">I'm a Computer Science student at Mount Kenya University in Thika, and I work where engineering, product and communication meet.</p>
+   <p class="soft">As an intern at LookMedia I helped build an HR system, the Rider Requests delivery platform and internal sites. As a product manager at Pluggins and Africall Solutions Limited I planned and coordinated product development with teams, starting from what users and the business need. At Akaman Works I ran the company's social media and built its website, and at Cretech Systems I designed and developed the company website.</p>
+   <p class="soft">I trained practically with the Power Learn Project, and I'm drawn to artificial intelligence and how technology can serve agriculture and the built environment.</p>
+   <p class="motto">Motto: <b>“Small girl, big God.”</b></p>
+  </div>
+  <ol class="steps">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><div><h3>Understand</h3><p>Start from user and business needs, then plan and prioritise with the team.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><div><h3>Build</h3><p>Design the interface and engineer it: web, mobile and back end.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><div><h3>Grow</h3><p>Launch, improve and promote through social media and digital marketing.</p></div></li>
+  </ol>
+ </div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section class="band alt" id="experience"><span id="work"></span><div class="wrap">
+ <div class="sh"><div><p class="lbl">Experience</p><h2>Where I've worked</h2></div><p>Seven organisations across product, engineering, marketing and internships. Filter by type.</p></div>
+ <div class="filters" role="group" aria-label="Filter experience" id="xf"></div>
+ <ol class="xp" id="xp"></ol>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="band" id="projects"><div class="wrap">
+ <div class="sh"><div><p class="lbl">Projects</p><h2>Case studies</h2></div><p>What each project is, my role, what was built and the technology behind it. Source code is on GitHub.</p></div>
+ <div id="cases"></div>
+ <div class="p-grid" id="pgrid"></div>
+ <p class="note" style="margin-top:18px">Project images are illustrated previews.</p>
+</div></section>
+
+<!-- SKILLS -->
+<section class="band alt" id="skills"><div class="wrap">
+ <div class="sh"><div><p class="lbl">Skills</p><h2>Skills matrix</h2></div><p>Every skill, grouped by area, with where I've applied it.</p></div>
+ <div class="mx" id="mx"></div>
+</div></section>
+
+<!-- EDUCATION -->
+<section class="band" id="education"><div class="wrap">
+ <div class="sh"><div><p class="lbl">Education</p><h2>Foundations</h2></div><p>Formal study, practical technical training and leadership.</p></div>
+ <div class="ed-g">
+  <article class="plp">
+   <span class="kind">Technical training</span>
+   <h3>Power Learn Project (PLP)</h3>
+   <p>The African tech training programme where my software development became practical, through weekly hands-on assignments and a final deployed project.</p>
+   <ul class="pts">
+    <li>Web technologies: semantic HTML5, CSS3 transitions and animations, JavaScript DOM</li>
+    <li>Databases: weekly SQL exercises</li>
+    <li>Python: control flow, functions, file handling, object-oriented programming</li>
+    <li>Final project and deployment</li>
+   </ul>
+   <div class="tags" style="margin-bottom:18px"><span>CSS3</span><span>HTML5</span><span>JavaScript</span><span>SQL</span><span>Python</span></div>
+   <a class="more" href="https://github.com/Muthoney?tab=repositories">PLP coursework on GitHub →</a>
+  </article>
+  <ol class="tl">
+   <li><span class="yr">Current</span><h3>Mount Kenya University</h3><p>Computer Science · School of Computing and Informatics · Thika</p></li>
+   <li><span class="yr">2019 – 2022</span><h3>Alliance Girls' High School</h3><p>KCSE · Kikuyu · Young Catholic Society official, 2020 – 2022</p></li>
+   <li><span class="yr">2018</span><h3>St Paul's Academy</h3><p>KCPE · Njambini · School President, 2018 · Young Catholic Society Chairlady, 2016 – 2018</p></li>
+  </ol>
+ </div>
+ <div class="courses" id="courses"></div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="band contact" id="contact">
+ <canvas id="net2" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <p class="lbl">Contact</p>
+   <h2>Have a product to build? <span>Let's talk.</span></h2>
+   <p class="intro">Open to software development, product management and digital marketing roles, internships and attachments, and freelance projects.</p>
+   <div class="ways">
+    <a class="way" href="mailto:rachaelmuthoni247@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Email</small><b>rachaelmuthoni247@gmail.com</b></span><span class="go">→</span></a>
+    <a class="way" href="tel:+254746788329"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Phone</small><b>0746 788 329</b></span><span class="go">→</span></a>
+    <a class="way" href="https://wa.me/254746788329"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"/></svg><span><small>WhatsApp</small><b>+254 746 788 329</b></span><span class="go">→</span></a>
+    <a class="way" href="https://github.com/Muthoney"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg><span><small>GitHub</small><b>github.com/Muthoney</b></span><span class="go">→</span></a>
+   </div>
+  </div>
+  <div class="panel">
+   <h3>References</h3>
+   <p style="margin:0;color:#a3a4aa;font-size:15px">Available on request from:</p>
+   <ul><li>LookMedia</li><li>Akaman Works</li><li>PLACO Builders Ltd</li><li>K-Unity Sacco</li><li>Mount Kenya University</li><li>Alliance Girls' High School</li><li>St Paul's Academy</li></ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <span>© 2026 Muthoni Muriithi · rachaelmuthoni247@gmail.com · 0746 788 329</span>
+ <nav aria-label="Footer"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+</div></footer>
+
+<script>
+{
+ /* ------------------------------------------------------------------
+    EDIT YOUR DETAILS HERE. Empty fields ('' or []) are simply hidden.
+    cat: product | engineering | marketing | internship
+    dates: e.g. 'Jan 2024 – Present' · logo: image path (else initials)
+ ------------------------------------------------------------------ */
+ const ROLES=[
+  {co:'LookMedia',role:'Intern',cat:'internship',type:'Internship · Engineering',dates:'',logo:'',
+   about:'A development internship in which I helped build software the company uses every day.',
+   duties:['Helped build the company\'s HR system','Helped build Rider Requests, a delivery coordination platform','Helped build internal sites'],links:[['Rider Requests case study','#projects']]},
+  {co:'Pluggins',role:'Product Manager',cat:'product',type:'Product',dates:'',logo:'',
+   about:'Product management and product development: planning and coordinating work, and improving product experiences.',
+   duties:['Product management','Product planning and coordination','Product development and improvement','Understanding user requirements','Working with teams to deliver solutions'],links:[]},
+  {co:'Africall Solutions Limited',role:'Product Manager',cat:'product',type:'Product',dates:'',logo:'',
+   about:'Product management: working with teams, understanding user needs, coordinating product development and contributing to business solutions.',
+   duties:['Product development and coordination','Identifying user and business needs','Product strategy and improvement','Collaboration and project execution'],links:[]},
+  {co:'Akaman Works',role:'Social Media Manager & Website Developer',cat:'marketing',type:'Marketing & engineering',dates:'',logo:'',feat:1,
+   about:'An architectural visualisation and 3D rendering studio. I led its digital presence end to end: managing its social media and designing and building its website.',
+   duties:['Social media management','Digital marketing and online brand visibility','Website design and development','Managing the company\'s digital presence'],
+   links:[['Instagram','https://www.instagram.com/akaman_works/'],['TikTok','https://www.tiktok.com/@akaman_works'],['Website case study','#projects']]},
+  {co:'Cretech Systems',role:'Web Developer',cat:'engineering',type:'Engineering',dates:'Westlands, Nairobi',logo:'',
+   about:'An electronics company. I designed and developed its website to showcase its products and services.',
+   duties:['Designed and developed the company website','Built a user-friendly platform to showcase electronic products and services','Applied UI/UX principles for a clear, engaging experience','Defined site structure, visual presentation and content organisation'],links:[]},
+  {co:'K-Unity Sacco',role:'Intern',cat:'internship',type:'Internship',dates:'',logo:'',
+   about:'An internship that gave me practical workplace experience and professional development.',duties:[],links:[]},
+  {co:'Placo Builders Ltd',role:'Intern',cat:'internship',type:'Internship',dates:'',logo:'',
+   about:'An internship that gave me practical experience in industry.',duties:[],links:[]}
+ ];
+ const CATS=[['all','All'],['product','Product'],['engineering','Engineering'],['marketing','Marketing'],['internship','Internships']];
+ const inCat=(r,c)=>c==='all'||r.cat===c||(c==='engineering'&&(r.co==='Akaman Works'||r.co==='LookMedia'));
+ const COURSES=[
+  ['Data Analysis Bootcamp','Cleaning, analysing and presenting data'],
+  ['UI/UX Design','Designed the interface of a chat app'],
+  ['Android App Development','Built an Android app during my studies'],
+  ['CAD & Architectural Drawing','Produced architectural drawings'],
+  ['Graphic Design','Visual design with the Adobe suite']
+ ];
+
+ /* ---------- previews ---------- */
+ const PV={
+  rider:`<svg viewBox="0 0 400 230"><rect width="400" height="230" fill="#f7f7f5"/><rect width="400" height="28" fill="#0b0b0c"/><text x="14" y="18" font-family="Inter" font-size="10" font-weight="700" fill="#fff">Rider Requests</text><text x="110" y="18" font-family="Inter" font-size="10" fill="#a3a4aa">Dispatch board</text>${[0,1,2].map(c=>`<rect x="${12+c*128}" y="38" width="120" height="184" rx="5" fill="#ececea"/><text x="${22+c*128}" y="56" font-family="Inter" font-size="9" font-weight="700" fill="#0b0b0c">${['Waiting','On shift','Off shift'][c]}</text>`+[0,1,2,3].slice(0,4-c).map(r=>`<rect x="${20+c*128}" y="${64+r*36}" width="104" height="30" rx="4" fill="#fff"/><rect x="${20+c*128}" y="${64+r*36}" width="3" height="30" fill="${c==0&&r==0?'#ff4a1c':'#cfcfcc'}"/>${c?`<circle cx="${34+c*128}" cy="${79+r*36}" r="7" fill="${c==1?'#0b0b0c':'#cfcfcc'}"/>`:''}<rect x="${(c?46:30)+c*128}" y="${76+r*36}" width="${c?50:70}" height="6" rx="3" fill="#dcdcd9"/>`).join('')).join('')}</svg>`,
+  akaman:`<svg viewBox="0 0 400 230"><rect width="400" height="230" fill="#f4efe9"/><text x="22" y="30" font-family="Inter" font-size="11" font-weight="700" fill="#1b1a18">Akaman Works</text><text x="22" y="78" font-family="Inter Tight,sans-serif" font-size="22" font-weight="600" fill="#1b1a18">Great spaces</text><text x="22" y="104" font-family="Inter Tight,sans-serif" font-size="22" font-weight="600" fill="#1b1a18">deserve to be seen.</text><rect x="22" y="122" width="84" height="22" rx="3" fill="#1b1a18"/><rect x="220" width="180" height="230" fill="#e4dcd2"/><path d="M236 198V134l58-36 58 36v64z" fill="#fbf8f4"/><path d="M352 198v-56h40v56z" fill="#cfc4b8"/><rect x="256" y="146" width="22" height="22" fill="#2b2a28"/><rect x="302" y="146" width="22" height="52" fill="#3a3835"/><path d="M229 137l65-42 65 42" fill="none" stroke="#1b1a18" stroke-width="4"/><rect x="220" y="198" width="180" height="32" fill="#9fae8e"/></svg>`,
+  maquzy:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><rect width="400" height="84" fill="#141417"/><text x="22" y="40" font-family="Inter Tight,sans-serif" font-size="20" font-weight="600" fill="#fff">Student living, made easy</text><rect x="22" y="52" width="76" height="16" rx="3" fill="#ff4a1c"/>${[0,1,2].map(i=>`<rect x="${20+i*124}" y="98" width="112" height="90" rx="5" fill="#f1f1ef"/><rect x="${20+i*124}" y="98" width="112" height="50" rx="5" fill="${['#d6d6d3','#bdbdb9','#e6e6e3'][i]}"/><rect x="${28+i*124}" y="158" width="60" height="7" rx="3.5" fill="#cfcfcc"/><rect x="${28+i*124}" y="171" width="40" height="6" rx="3" fill="#e2e2df"/>`).join('')}</svg>`,
+  game:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#141417"/><rect y="148" width="400" height="52" fill="#1f1f24"/><rect x="60" y="112" width="22" height="36" rx="4" fill="#ff4a1c"/><circle cx="71" cy="102" r="10" fill="#e2e2e0"/>${[0,1,2,3,4].map(i=>`<rect x="240" y="${22+i*20}" width="140" height="9" rx="4.5" fill="#26262b"/><rect x="240" y="${22+i*20}" width="${[96,72,60,120,104][i]}" height="9" rx="4.5" fill="${i==0?'#ff4a1c':'#e2e2e0'}" opacity="${1-i*.12}"/>`).join('')}<circle cx="170" cy="124" r="7" fill="#fff"/><circle cx="206" cy="92" r="5" fill="#fff"/></svg>`,
+  sci:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><path d="M40 20v156h330" fill="none" stroke="#0b0b0c" stroke-width="1.5"/><path d="M40 164C90 160 110 72 170 84S250 156 300 72 350 48 370 42" fill="none" stroke="#0b0b0c" stroke-width="2.5"/><path d="M40 142C100 136 140 120 200 114S320 94 370 84" fill="none" stroke="#ff4a1c" stroke-width="2.5" stroke-dasharray="6 5"/>${[60,90,130,170,210,250,290,330].map((x,i)=>`<circle cx="${x}" cy="${[156,132,94,86,116,132,86,58][i]}" r="4" fill="#ff4a1c"/>`).join('')}</svg>`,
+  web:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#fff"/><text x="22" y="40" font-family="Inter Tight,sans-serif" font-size="19" font-weight="600" fill="#0b0b0c">Enhanced HTML5 form</text>${[0,1,2,3].map(i=>`<rect x="22" y="${56+i*30}" width="356" height="22" rx="4" fill="none" stroke="#cfcfcc"/>`).join('')}<rect x="22" y="176" width="100" height="18" rx="3" fill="#ff4a1c"/></svg>`,
+  py:`<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#0b0b0c"/><text font-family="JetBrains Mono,monospace" font-size="13" fill="#e2e2e0"><tspan x="22" y="38" fill="#ff7a57">class</tspan><tspan> Student:</tspan><tspan x="42" y="62" fill="#ff7a57">def</tspan><tspan> __init__(self, name):</tspan><tspan x="62" y="86" fill="#a3a4aa">self.name = name</tspan><tspan x="22" y="126" fill="#ff7a57">SELECT</tspan><tspan> name </tspan><tspan fill="#ff7a57">FROM</tspan><tspan> students</tspan><tspan x="22" y="150" fill="#ff7a57">WHERE</tspan><tspan> year = 2025;</tspan></text></svg>`
+ };
+ const win=k=>`<div class="win" role="img" aria-label="Illustrated preview"><div class="tb"><i></i><i></i><i></i><span></span></div>${PV[k]}</div>`;
+ const lk=a=>a.length?`<div class="lk">${a.map(([t,u])=>`<a class="more" href="${u}">${t} →</a>`).join('')}</div>`:'';
+ const pts=a=>a.length?`<ul class="pts">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+ const tags=a=>`<div class="tags">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+
+ /* ---------- case studies ---------- */
+ const CASES=[
+  {n:'Rider Requests',k:'Full-stack platform · LookMedia internship',pv:'rider',
+   f:[['What it is','An internal delivery coordination platform for requesters, dispatchers, managers and motorcycle riders, with an Android app.'],['My role','Helped build the platform during my internship at LookMedia.'],['Users','Five roles: requester, rider, dispatcher, manager and administrator, each with its own permissions.']],
+   b:['Scheduled pickups up to 180 days ahead, up to 5 pickups and 12 drop-offs per request','Dispatch board with drag-and-drop assignment and priority ordering','Offline-first rider tools: proof of delivery and duplicate-safe syncing','In-app and push notifications with SMS fallback','CSRF protection, secure sessions and login rate limiting'],
+   t:['JavaScript','Node.js','SQLite','Capacitor','Android','Docker'],l:[['Source on GitHub','https://github.com/Muthoney/Rider-Request-App'],['LookMedia role','#experience']]},
+  {n:'Akaman Works website',k:'Client website · Website Developer',pv:'akaman',
+   f:[['What it is','The company website of an architectural visualisation and 3D rendering studio.'],['My role','Designed and built the site as Website Developer, while also managing the studio\'s social media.'],['Pages','Home, About, Services, Work and Contact.']],
+   b:['Presents exterior, interior and animation services','Portfolio of the studio\'s work','Contact form that emails enquiries through a Node.js and Express backend','Backend hardened with Helmet security headers and rate limiting'],
+   t:['HTML','CSS','JavaScript','Node.js','Express','Nodemailer'],l:[['Source on GitHub','https://github.com/Muthoney/akaman-works'],['Akaman role','#experience']]}
+ ];
+ document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="cs"><div class="shot">${win(c.pv)}</div><div class="body"><span class="kind">${c.k}</span><h3>${c.n}</h3><dl class="facts">${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h4 style="font-size:15px;margin:0 0 10px">Key features</h4>${pts(c.b)}<div style="margin-top:16px">${tags(c.t)}</div>${lk(c.l)}</div></article>`).join('');
+
+ const PROJECTS=[
+  {n:'Maquzy Student Living',k:'Website',pv:'maquzy',d:'A student accommodation website: residence listings, detail pages, the surrounding area and a booking page.',t:['HTML','CSS','JavaScript'],r:'maquzy-student-living'},
+  {n:'Youth Hustle',k:'Browser game',pv:'game',d:'A canvas game where players balance skills, network, money, energy and motivation to level up. High scores are saved in the browser.',t:['TypeScript','Next.js','Canvas'],r:'youth-hustle-game-v2'},
+  {n:'Scientific Computing',k:'Python · Group work',pv:'sci',d:'Twenty tasks applying numerical methods to real problems: linear systems, root finding, interpolation, curve fitting, ODEs, optimisation and Monte Carlo risk analysis.',t:['Python','NumPy','SciPy','Matplotlib'],r:'Scientific-for-computing-group-work-'},
+  {n:'PLP Web Technologies',k:'Coursework',pv:'web',d:'Semantic HTML5 forms with validation, CSS3 transitions and animations, and JavaScript events and DOM manipulation.',t:['HTML5','CSS3','JavaScript'],r:'week-2-web'},
+  {n:'Python & databases',k:'Coursework',pv:'py',d:'Weekly Python and SQL exercises: control flow, functions, file handling, object-oriented programming and database design.',t:['Python','OOP','SQL'],r:'week-5-python'}
+ ];
+ document.getElementById('pgrid').innerHTML=PROJECTS.map(p=>`<article class="pc"><div class="shot">${win(p.pv)}</div><div class="body"><span class="kind">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p>${tags(p.t)}${lk([['Source on GitHub','https://github.com/Muthoney/'+p.r]])}</div></article>`).join('');
+
+ /* ---------- experience ---------- */
+ const ini=s=>s.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+ const xp=document.getElementById('xp'),xf=document.getElementById('xf');
+ xp.innerHTML=ROLES.map((r,i)=>`<li data-i="${i}" class="${r.feat?'f':''}"><div class="who"><div class="lg" aria-hidden="true">${r.logo?`<img src="${r.logo}" alt="">`:ini(r.co)}</div><div><h3>${r.co}</h3><div class="pos">${r.role}</div><div class="meta">${r.feat?'<span>Featured</span>':''}<span>${r.type}</span>${r.dates?`<span>${r.dates}</span>`:''}</div></div></div><div><p>${r.about}</p>${pts(r.duties)}${lk(r.links)}</div></li>`).join('');
+ xf.innerHTML=CATS.map(([k,n],i)=>`<button class="chip" id="xf-${k}" data-c="${k}" aria-pressed="${i===0}">${n}<em>${ROLES.filter(r=>inCat(r,k)).length}</em></button>`).join('');
+ xf.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;xf.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));xp.querySelectorAll('li[data-i]').forEach(li=>li.hidden=!inCat(ROLES[li.dataset.i],b.dataset.c))});
+
+ /* ---------- skills matrix ---------- */
+ const SV={db:'<path d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zm0 0v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',ux:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/>',pen:'<path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/>',cad:'<path d="M3 21V9l9-6 9 6v12zM3 21h18M9 21v-6h6v6"/>',road:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 0 6M17 12h-7a3 3 0 0 0 0 6H7"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',social:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1zM17 9a4 4 0 0 1 0 6"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',team:'<circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/>'};
+ const icon=k=>k.startsWith('devicon')?`<i class="${k}" aria-hidden="true"></i>`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SV[k]}</svg>`;
+ const MX=[
+  ['Engineering','Languages, frameworks and platforms',[
+   ['JavaScript','devicon-javascript-plain','Language',['Rider Requests','Akaman Works','Maquzy','PLP Web']],
+   ['TypeScript','devicon-typescript-plain','Language',['Youth Hustle']],
+   ['Python','devicon-python-plain','Language',['Scientific Computing','PLP Python']],
+   ['HTML5 & CSS3','devicon-html5-plain','Front end',['Akaman Works','Maquzy','PLP Web']],
+   ['Next.js','devicon-nextjs-plain','Framework',['Youth Hustle']],
+   ['Node.js','devicon-nodejs-plain','Back end',['Rider Requests','Akaman Works']],
+   ['Express','devicon-express-original','Back end',['Akaman Works']],
+   ['SQLite','devicon-sqlite-plain','Database',['Rider Requests']],
+   ['SQL databases','db','Database',['PLP databases']],
+   ['Android','devicon-android-plain','Mobile',['Rider Requests','Android app (studies)']],
+   ['NumPy, SciPy, Matplotlib','devicon-numpy-plain','Scientific',['Scientific Computing']],
+   ['Git & GitHub','devicon-github-original','Tooling',['28 public repositories']]]],
+  ['Product & growth','Planning, delivery and marketing',[
+   ['Product management','road','Product',['Pluggins','Africall Solutions']],
+   ['User & business requirements','users','Product',['Pluggins','Africall Solutions']],
+   ['Social media management','social','Marketing',['Akaman Works']],
+   ['Digital marketing','mega','Marketing',['Akaman Works']],
+   ['Data analysis','chart','Analysis',['Data Analysis Bootcamp']],
+   ['Research & analysis','search','Analysis',['Scientific Computing']]]],
+  ['Design & media','Interfaces, visuals and video',[
+   ['UI/UX design','ux','Design',['Cretech Systems','Chat app interface']],
+   ['Graphic design','pen','Design',['Graphic design training']],
+   ['Photoshop & Illustrator','devicon-photoshop-plain','Design tools',['Graphic design training']],
+   ['Premiere Pro & After Effects','devicon-premierepro-plain','Video',['Video and motion']],
+   ['CAD software','cad','Drawing',['Architectural drawings']]]],
+  ['Ways of working','How I work with teams',[
+   ['Teamwork & collaboration','team','Professional',['Product teams','Scientific Computing group']],
+   ['Leadership','team','Professional',['School President','YCS Chairlady']],
+   ['Problem solving & attention to detail','search','Professional',['Across all projects']]]]
+ ];
+ document.getElementById('mx').innerHTML=`<div class="mx-h"><span>Skill</span><span>Area</span><span>Applied in</span></div>`+MX.map(([g,s,rows])=>`<div class="mx-g">${g}<small>${s}</small></div>`+rows.map(([n,k,a,u])=>`<div class="mx-r"><span class="sk">${icon(k)}${n}</span><span class="area">${a}</span><span class="used">${u.map(x=>`<span>${x}</span>`).join('')}</span></div>`).join('')).join('');
+
+ document.getElementById('courses').innerHTML=COURSES.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+
+ /* ---------- animated network background ---------- */
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const net=(cv,host)=>{
+  const ctx=cv.getContext('2d');let w=0,h=0,P=[],run=false,raf=0;const m={x:-999,y:-999};
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+   const n=Math.round(Math.min(110,Math.max(30,w*h/12000)));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:Math.random()<.14}));draw()};
+  const draw=()=>{ctx.clearRect(0,0,w,h);const R=130;
+   for(const p of P){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}}
+   for(let i=0;i<P.length;i++){const a=P[i];
+    for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<R){ctx.strokeStyle=`rgba(255,255,255,${(1-d/R)*.16})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    const md=Math.hypot(a.x-m.x,a.y-m.y);if(md<180){ctx.strokeStyle=`rgba(255,74,28,${(1-md/180)*.55})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(m.x,m.y);ctx.stroke()}}
+   for(const p of P){ctx.fillStyle=p.a?'#ff4a1c':'rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(p.x,p.y,p.a?2.4:1.5,0,7);ctx.fill()}
+   if(run&&!still)raf=requestAnimationFrame(draw)};
+  const netRO=new ResizeObserver(size);netRO.observe(cv);
+  const netIO=new IntersectionObserver(([e])=>{run=e.isIntersecting;cancelAnimationFrame(raf);if(run)draw()});netIO.observe(cv);
+  host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;if(still)draw()});
+  host.addEventListener('pointerleave',()=>{m.x=m.y=-999;if(still)draw()});
+ };
+ net(document.getElementById('net1'),document.getElementById('home'));
+ net(document.getElementById('net2'),document.getElementById('contact'));
+
+ /* ---------- active nav ---------- */
+ const links=[...document.querySelectorAll('#links a')];
+ const navIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+ links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean).forEach(x=>navIO.observe(x));
+}
+</script>
+</body>
+</html>
