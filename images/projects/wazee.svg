@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#ff4a1c" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#ff4a1c" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="#0b0b0c"/>
+  <rect width="1440" height="900" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440M240 0V900M480 0V900M720 0V900M960 0V900M1200 0V900"/>
+  </g>
+
+  <!-- phone -->
+  <rect x="540" y="70" width="360" height="760" rx="48" fill="#141417" stroke="#3a3a42" stroke-width="4"/>
+  <rect x="664" y="92" width="112" height="14" rx="7" fill="#26262b"/>
+  <!-- header -->
+  <circle cx="600" cy="160" r="24" fill="#ff4a1c"/>
+  <text x="600" y="168" fill="#fff" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">W</text>
+  <text x="640" y="156" fill="#f2f2f0" font-family="Arial, sans-serif" font-size="22" font-weight="700">Wazee Chat</text>
+  <text x="640" y="182" fill="#a3a4aa" font-family="Arial, sans-serif" font-size="16">Speak, and it types for you</text>
+  <path d="M564 214H876" stroke="#26262b" stroke-width="2"/>
+
+  <!-- received bubble -->
+  <rect x="566" y="240" width="250" height="78" rx="18" fill="#26262b"/>
+  <text x="588" y="274" fill="#f2f2f0" font-family="Arial, sans-serif" font-size="19">Habari Mama, uko</text>
+  <text x="588" y="300" fill="#f2f2f0" font-family="Arial, sans-serif" font-size="19">aje leo?</text>
+
+  <!-- sent bubble (transcribed) -->
+  <rect x="616" y="346" width="262" height="110" rx="18" fill="#ff4a1c"/>
+  <text x="638" y="382" fill="#fff" font-family="Arial, sans-serif" font-size="19">Niko salama mwanangu.</text>
+  <text x="638" y="408" fill="#fff" font-family="Arial, sans-serif" font-size="19">Nitakupigia jioni.</text>
+  <text x="858" y="440" fill="#fff" fill-opacity=".8" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Typed by voice ✓</text>
+
+  <!-- live transcription -->
+  <rect x="566" y="560" width="312" height="96" rx="18" fill="none" stroke="#ff4a1c" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="588" y="596" fill="#ff7a57" font-family="Arial, sans-serif" font-size="15" font-weight="700">LISTENING…</text>
+  <text x="588" y="630" fill="#f2f2f0" font-family="Arial, sans-serif" font-size="19">Asante sana kwa…</text>
+
+  <!-- waveform -->
+  <g fill="#ff4a1c">
+    <rect x="590" y="700" width="8" height="24" rx="4"/><rect x="606" y="690" width="8" height="44" rx="4"/>
+    <rect x="622" y="680" width="8" height="64" rx="4"/><rect x="638" y="694" width="8" height="36" rx="4"/>
+    <rect x="654" y="684" width="8" height="56" rx="4"/><rect x="670" y="698" width="8" height="28" rx="4"/>
+    <rect x="686" y="690" width="8" height="44" rx="4"/><rect x="702" y="702" width="8" height="20" rx="4"/>
+  </g>
+  <!-- mic button -->
+  <circle cx="820" cy="712" r="50" fill="#ff4a1c"/>
+  <circle cx="820" cy="712" r="66" fill="none" stroke="#ff4a1c" stroke-opacity=".35" stroke-width="3"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+    <rect x="808" y="684" width="24" height="40" rx="12" fill="#fff"/>
+    <path d="M796 712a24 24 0 0 0 48 0M820 736v12"/>
+  </g>
+
+  <!-- side labels -->
+  <g font-family="Arial, sans-serif">
+    <text x="120" y="330" fill="#ff4a1c" font-size="22" font-weight="700">1 · SPEAK</text>
+    <text x="120" y="366" fill="#c9c9ce" font-size="22">Hold the mic and talk</text>
+    <text x="120" y="470" fill="#ff4a1c" font-size="22" font-weight="700">2 · SEE IT TYPED</text>
+    <text x="120" y="506" fill="#c9c9ce" font-size="22">Your words become text</text>
+    <text x="120" y="610" fill="#ff4a1c" font-size="22" font-weight="700">3 · SEND</text>
+    <text x="120" y="646" fill="#c9c9ce" font-size="22">Delivered as a text message</text>
+    <text x="1000" y="400" fill="#f2f2f0" font-size="40" font-weight="700">Built for</text>
+    <text x="1000" y="452" fill="#f2f2f0" font-size="40" font-weight="700">older people</text>
+    <text x="1000" y="504" fill="#ff4a1c" font-size="40" font-weight="700">and people with</text>
+    <text x="1000" y="556" fill="#ff4a1c" font-size="40" font-weight="700">disabilities</text>
+  </g>
+</svg>

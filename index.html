@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muthoni Muriithi portfolio</title>
-<meta name="description" content="Muthoni Muriithi: software developer and product manager in Kenya. Experience with LookMedia, Pluggins, Africall Solutions Limited, Akaman Works and Cretech Systems. Power Learn Project alumna, Computer Science at Mount Kenya University.">
+<meta name="description" content="Muthoni Muriithi: software developer and product manager in Kenya. Experience with LookMedia, Plugins, Africall Solutions Limited, Akaman Works and Cretech Systems. Power Learn Project alumna, Computer Science at Mount Kenya University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -180,8 +180,17 @@ ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height
 .mx{border-top:2px solid var(--ink)}
 .mx-h,.mx-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,2fr);gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .mx-h{font-size:13.5px;font-weight:600;color:var(--soft);padding:10px 0}
-.mx-g{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;padding:26px 0 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
-.mx-g small{font-family:Inter,sans-serif;font-size:13.5px;font-weight:400;color:var(--soft)}
+.mx-d{border-bottom:1px solid var(--line)}
+.mx-g{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;padding:20px 0;display:flex;align-items:center;gap:12px 16px;cursor:pointer;list-style:none;min-height:44px;transition:color .2s}
+.mx-g::-webkit-details-marker{display:none}
+.mx-g:hover{color:var(--acc)}
+.mx-g em{font-style:normal;font-family:Inter,sans-serif;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.mx-g small{margin-left:auto;font-family:Inter,sans-serif;font-size:13.5px;font-weight:400;color:var(--soft);text-align:right}
+.mx-g::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.mx-d[open]>.mx-g::after{transform:translateY(2px) rotate(-135deg)}
+.mx-d[open]>.mx-g{color:var(--acc)}
+.mx-d .mx-r:last-child{border-bottom:0}
+@media(max-width:560px){.mx-g small{display:none}.mx-g::after{margin-left:auto}}
 .sk{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
 .sk i{font-size:22px;line-height:1;color:var(--ink);transition:color .2s}
 .sk svg{width:22px;height:22px;color:var(--ink);flex:none}
@@ -287,7 +296,7 @@ footer a:hover{color:#fff}
  <div class="about-g">
   <div>
    <p class="big">I'm a Computer Science student at Mount Kenya University in Thika, and I work where engineering, product and communication meet.</p>
-   <p class="soft">As an intern at LookMedia I helped build an HR system, the Rider Requests delivery platform and internal sites. As a product manager at Pluggins and Africall Solutions Limited I planned and coordinated product development with teams, starting from what users and the business need. At Akaman Works I ran the company's social media and built its website, and at Cretech Systems I designed and developed the company website.</p>
+   <p class="soft">As an intern at LookMedia I helped build an HR system, the Rider Requests delivery platform and internal sites. As a product manager at Plugins and Africall Solutions Limited I planned and coordinated product development with teams, starting from what users and the business need. At Akaman Works I ran the company's social media and built its website, and at Cretech Systems I designed and developed the company website.</p>
    <p class="soft">I trained practically with the Power Learn Project, and I'm drawn to artificial intelligence and how technology can serve agriculture and the built environment.</p>
    <p class="motto">Motto: <b>Code. Create. Elevate.</b></p>
   </div>
@@ -311,12 +320,11 @@ footer a:hover{color:#fff}
  <div class="sh"><div><p class="lbl">Projects</p><h2>Case studies</h2></div><p>What each project is, my role, what was built and the technology behind it. Source code is on GitHub.</p></div>
  <div id="cases"></div>
  <div class="p-grid" id="pgrid"></div>
- <p class="note" style="margin-top:18px">Images are screenshots of each project or artwork made from it.</p>
 </div></section>
 
 <!-- SKILLS -->
 <section class="band alt" id="skills"><div class="wrap">
- <div class="sh"><div><p class="lbl">Skills</p><h2>Skills matrix</h2></div><p>Every skill, grouped by area, with where I've applied it.</p></div>
+ <div class="sh"><div><p class="lbl">Skills</p><h2>Skills matrix</h2></div><p>Every skill, grouped by area, with where I've applied it. Open an area to see its skills.</p></div>
  <div class="mx" id="mx"></div>
 </div></section>
 
@@ -340,7 +348,7 @@ footer a:hover{color:#fff}
   <ol class="tl">
    <li><span class="yr">Current</span><h3>Mount Kenya University</h3><p>Computer Science · School of Computing and Informatics · Thika</p></li>
    <li><span class="yr">2019 – 2022</span><h3>Alliance Girls' High School</h3><p>KCSE · Kikuyu · Young Catholic Society official, 2020 – 2022</p></li>
-   <li><span class="yr">2018</span><h3>St Paul's Academy</h3><p>KCPE · Njambini · School President, 2018 · Young Catholic Society Chairlady, 2016 – 2018</p></li>
+   <li><span class="yr">2018</span><h3>St Paul's Academy</h3><p>KCPE · Njambini · School President, 2018 · Young Catholic Society Chairlady, 2018</p></li>
   </ol>
  </div>
  <div class="courses" id="courses"></div>
@@ -386,7 +394,7 @@ footer a:hover{color:#fff}
   {co:'LookMedia',role:'Intern',cat:'internship',type:'Internship · Engineering',dates:'',logo:'',
    about:'A development internship in which I helped build software the company uses every day.',
    duties:['Helped build the company\'s HR system','Helped build Rider Requests, a delivery coordination platform','Helped build internal sites'],links:[['Rider Requests case study','#projects']]},
-  {co:'Pluggins',role:'Product Manager',cat:'product',type:'Product',dates:'',logo:'',
+  {co:'Plugins',role:'Product Manager',cat:'product',type:'Product',dates:'',logo:'',
    about:'Product management and product development: planning and coordinating work, and improving product experiences.',
    duties:['Product management','Product planning and coordination','Product development and improvement','Understanding user requirements','Working with teams to deliver solutions'],links:[]},
   {co:'Africall Solutions Limited',role:'Product Manager',cat:'product',type:'Product',dates:'',logo:'',
@@ -422,7 +430,7 @@ footer a:hover{color:#fff}
 
  /* ---------- case studies ---------- */
  const CASES=[
-  {n:'Rider Requests',k:'Full-stack platform · LookMedia internship',img:'rider.jpg',alt:'Rider Requests mobile app showing a rider\'s active delivery jobs',cap:'Rider app · real screenshot',
+  {n:'Rider Requests',k:'Full-stack platform · LookMedia internship',img:'rider.jpg',alt:'Rider Requests mobile app showing a rider\'s active delivery jobs',cap:'Rider app',
    f:[['What it is','An internal delivery coordination platform for requesters, dispatchers, managers and motorcycle riders, with an Android app.'],['My role','Helped build the platform during my internship at LookMedia.'],['Users','Five roles: requester, rider, dispatcher, manager and administrator, each with its own permissions.']],
    b:['Scheduled pickups up to 180 days ahead, up to 5 pickups and 12 drop-offs per request','Dispatch board with drag-and-drop assignment and priority ordering','Offline-first rider tools: proof of delivery and duplicate-safe syncing','In-app and push notifications with SMS fallback','CSRF protection, secure sessions and login rate limiting'],
    t:['JavaScript','Node.js','SQLite','Capacitor','Android','Docker'],l:[['Source on GitHub','https://github.com/Muthoney/Rider-Request-App'],['LookMedia role','#experience']]},
@@ -430,7 +438,7 @@ footer a:hover{color:#fff}
    f:[['What it is','The company website of an architectural visualisation and 3D rendering studio.'],['My role','Designed and built the site as Website Developer, while also managing the studio\'s social media.'],['Pages','Home, About, Services, Work and Contact.']],
    b:['Presents exterior, interior and animation services','Portfolio of the studio\'s work','Contact form that emails enquiries through a Node.js and Express backend','Backend hardened with Helmet security headers and rate limiting'],
    t:['HTML','CSS','JavaScript','Node.js','Express','Nodemailer'],l:[['Source on GitHub','https://github.com/Muthoney/akaman-works'],['Akaman role','#experience']]},
-  {n:'Cretech Systems website',k:'Company website · Web Developer',img:'cretech.jpg',alt:'Cretech Systems website home page: Technology built for the future',cap:'Live site · real screenshot',
+  {n:'Cretech Systems website',k:'Company website · Web Developer',img:'cretech.jpg',alt:'Cretech Systems website home page: Technology built for the future',cap:'Live site',
    f:[['What it is','The official website of Cretech Systems Limited, a security and technology solutions company in Westlands, Nairobi.'],['My role','Designed and developed the site as Web Developer, together with Hurley Jules.'],['Sections','Home, About, Services, Products, Industries, Portfolio and Contact.']],
    b:['Showcases security, automation, ICT and solar services, from road bollards and CCTV to smart locks','Industries served, client testimonials and newsletter signup','Contact form with email delivery through Formspree, plus a Google Maps location','Floating WhatsApp and call buttons for quick enquiries','Fully responsive, with hash routing, SEO meta tags and animations'],
    t:['HTML5','CSS3','JavaScript','Formspree','GitHub Pages'],l:[['Visit live site','https://hurleyjules66.github.io/cretech-website/'],['Source on GitHub','https://github.com/hurleyjules66/cretech-website'],['Cretech role','#experience']]}
@@ -438,12 +446,13 @@ footer a:hover{color:#fff}
  document.getElementById('cases').innerHTML=CASES.map(c=>`<article class="cs">${shot(c.img,c.alt,c.cap)}<div class="body"><span class="kind">${c.k}</span><h3>${c.n}</h3><dl class="facts">${c.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><h4 style="font-size:15px;margin:0 0 10px">Key features</h4>${pts(c.b)}<div style="margin-top:16px">${tags(c.t)}</div>${lk(c.l)}</div></article>`).join('');
 
  const PROJECTS=[
-  {n:'Maquzy Student Living',k:'Website',img:'maquzy.jpg',cap:'Real screenshot',d:'A student accommodation website: residence listings, detail pages, the surrounding area and a booking page, with a light and dark theme.',t:['HTML','CSS','JavaScript'],r:'maquzy-student-living'},
+  {n:'Wazee Chat',k:'Mobile app · Accessibility',img:'wazee.svg',cap:'Illustration',d:'A messaging app that converts speech into text messages, making communication easier for older adults and people with disabilities who find typing difficult.',t:['Mobile app','Speech-to-text','Accessibility'],r:''},
+  {n:'Maquzy Student Living',k:'Website',img:'maquzy.jpg',cap:'',d:'A student accommodation website: residence listings, detail pages, the surrounding area and a booking page, with a light and dark theme.',t:['HTML','CSS','JavaScript'],r:'maquzy-student-living'},
   {n:'Youth Hustle',k:'Browser game',img:'hustle.jpg',cap:'Game artwork',d:'A canvas game where players balance skills, network, money, energy and motivation to level up. High scores are saved in the browser.',t:['TypeScript','Next.js','Canvas'],r:'youth-hustle-game-v2'},
   {n:'Student Records Database',k:'Databases · PLP',img:'sql.jpg',cap:'Schema from the project',d:'A MySQL database for student records: Students, Courses and an Enrollments table that links them in a many-to-many relationship with foreign keys.',t:['SQL','MySQL'],r:'database-wk-8'},
-  {n:'PLP Web Technologies',k:'Coursework',img:'plp.jpg',cap:'Real screenshot',d:'Semantic HTML5 forms with validation, CSS3 transitions and animations, and JavaScript events and DOM manipulation.',t:['HTML5','CSS3','JavaScript'],r:'week-2-web'}
+  {n:'PLP Web Technologies',k:'Coursework',img:'plp.jpg',cap:'',d:'Semantic HTML5 forms with validation, CSS3 transitions and animations, and JavaScript events and DOM manipulation.',t:['HTML5','CSS3','JavaScript'],r:'week-2-web'}
  ];
- document.getElementById('pgrid').innerHTML=PROJECTS.map(p=>`<article class="pc">${shot(p.img,p.n,p.cap)}<div class="body"><span class="kind">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p>${tags(p.t)}${lk([['Source on GitHub','https://github.com/Muthoney/'+p.r]])}</div></article>`).join('');
+ document.getElementById('pgrid').innerHTML=PROJECTS.map(p=>`<article class="pc">${shot(p.img,p.n,p.cap)}<div class="body"><span class="kind">${p.k}</span><h3>${p.n}</h3><p>${p.d}</p>${tags(p.t)}${lk(p.r?[['Source on GitHub','https://github.com/Muthoney/'+p.r]]:[])}</div></article>`).join('');
 
  /* ---------- experience ---------- */
  const ini=s=>s.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
@@ -470,8 +479,8 @@ footer a:hover{color:#fff}
    ['NumPy, SciPy, Matplotlib','devicon-numpy-plain','Scientific',['Scientific Computing']],
    ['Git & GitHub','devicon-github-original','Tooling',['28 public repositories']]]],
   ['Product & growth','Planning, delivery and marketing',[
-   ['Product management','road','Product',['Pluggins','Africall Solutions']],
-   ['User & business requirements','users','Product',['Pluggins','Africall Solutions']],
+   ['Product management','road','Product',['Plugins','Africall Solutions']],
+   ['User & business requirements','users','Product',['Plugins','Africall Solutions']],
    ['Social media management','social','Marketing',['Akaman Works']],
    ['Digital marketing','mega','Marketing',['Akaman Works']],
    ['Data analysis','chart','Analysis',['Data Analysis Bootcamp']],
@@ -487,7 +496,7 @@ footer a:hover{color:#fff}
    ['Leadership','team','Professional',['School President','YCS Chairlady']],
    ['Problem solving & attention to detail','search','Professional',['Across all projects']]]]
  ];
- document.getElementById('mx').innerHTML=`<div class="mx-h"><span>Skill</span><span>Area</span><span>Applied in</span></div>`+MX.map(([g,s,rows])=>`<div class="mx-g">${g}<small>${s}</small></div>`+rows.map(([n,k,a,u])=>`<div class="mx-r"><span class="sk">${icon(k)}${n}</span><span class="area">${a}</span><span class="used">${u.map(x=>`<span>${x}</span>`).join('')}</span></div>`).join('')).join('');
+ document.getElementById('mx').innerHTML=MX.map(([g,s,rows],i)=>`<details class="mx-d"${i===0?' open':''}><summary class="mx-g">${g}<em>${rows.length}</em><small>${s}</small></summary><div class="mx-h"><span>Skill</span><span>Area</span><span>Applied in</span></div>`+rows.map(([n,k,a,u])=>`<div class="mx-r"><span class="sk">${icon(k)}${n}</span><span class="area">${a}</span><span class="used">${u.map(x=>`<span>${x}</span>`).join('')}</span></div>`).join('')+`</details>`).join('');
 
  document.getElementById('courses').innerHTML=COURSES.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
 

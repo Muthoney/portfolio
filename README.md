@@ -5,7 +5,7 @@ Personal portfolio of **Muthoni Muriithi**, software developer and product manag
 ## Sections
 - **At a glance** — experience, focus areas, open source and education in one row
 - **About** — background and how I work (Understand → Build → Grow)
-- **Experience** — LookMedia, Pluggins, Africall Solutions Limited, Akaman Works, Cretech Systems, K-Unity Sacco and Placo Builders, filterable by type
+- **Experience** — LookMedia, Plugins, Africall Solutions Limited, Akaman Works, Cretech Systems, K-Unity Sacco and Placo Builders, filterable by type
 - **Projects** — case studies (Rider Requests, Akaman Works) and other work
 - **Skills matrix** — each skill and where it was applied
 - **Education** — Mount Kenya University, Power Learn Project and courses
